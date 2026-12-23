@@ -173,9 +173,9 @@ function fitResult(answers) {
   const draft = [custom ? customHeading : beginning, ...lines, ending].join('\n');
   const subject = custom ? 'Custom bookkeeping inquiry' : unsure ? 'Monthly bookkeeping question' : 'Monthly bookkeeping quote request';
   return {
-    title: custom ? 'Request a custom quote' : unsure ? 'Ask for clarification' : 'The starter plan could fit',
-    text: custom ? 'This work needs a separate scope and price. Review the draft below, then send it for a written response. No records or account access needed.' : unsure ? 'Your draft marks the details still to confirm. Review it and send it for written guidance. No documents needed.'
-      : 'The first three clients pay $99 per month. New clients after that pay $149. Send this draft to confirm availability and your fee in writing. There’s no commitment.',
+    title: custom ? 'Request a custom quote' : unsure ? 'Ask for clarification' : 'Ready for your written quote',
+    text: custom ? 'This work gets a tailored fixed-fee scope and price. Review the draft below, then send it for a written response. No records or account access needed.' : unsure ? 'Your draft marks the details still to confirm. Review it and send it for written guidance. No documents needed.'
+      : 'Send this draft to receive a clear fixed monthly quote in writing. There’s no commitment.',
     target:'mailto:hello@booksbyshane.com?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(draft.replaceAll('\n','\r\n')),
     label:'Open email draft', draft
