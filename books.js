@@ -4,33 +4,51 @@
 const questions = [
   {
     "title": "Which describes your business?",
-    "help": "Choose one of the first three if you’re a U.S. service provider taxed as a sole proprietor, including a single-member LLC taxed that way.",
+    "help": "For a U.S. business, choose the closest match. You can add your industry when you open the email draft.",
     "label": "Business",
     "choices": [
       [
         "consult",
         "Consulting",
-        "Solo U.S. consultant, taxed as sole proprietor"
+        "U.S. consultant"
       ],
       [
         "design",
         "Design",
-        "Solo U.S. designer, taxed as sole proprietor"
+        "U.S. design business"
       ],
       [
         "service",
         "Other solo service",
-        "Solo U.S. service, taxed as sole proprietor"
+        "U.S. solo service business"
+      ],
+      [
+        "restaurant",
+        "Restaurant or hospitality",
+        "U.S. restaurant or hospitality business",
+        "custom"
+      ],
+      [
+        "contractor",
+        "Contracting or construction",
+        "U.S. contractor or construction business",
+        "custom"
+      ],
+      [
+        "retail",
+        "Retail or e-commerce",
+        "U.S. retail or e-commerce business",
+        "custom"
       ],
       [
         "team",
-        "Another U.S. service business",
-        "U.S. service business, different ownership or tax setup",
+        "Another U.S. business or nonprofit",
+        "Other U.S. business or nonprofit",
         "custom"
       ]
     ],
-    "negative": "Outside the U.S. or not a service business",
-    "reason": "This service is for U.S. service businesses. No records or access are needed."
+    "negative": "Outside the U.S.",
+    "reason": "Books by Shane serves U.S. businesses. Please keep records and account details private."
   },
   {
     "title": "How are your books set up?",
@@ -50,13 +68,13 @@ const questions = [
       ],
       [
         "behind",
-        "I need catch-up or cleanup in QuickBooks",
+        "I need catch-up work in QuickBooks Online",
         "QuickBooks Online in USD, catch-up or cleanup needed",
         "custom"
       ]
     ],
     "negative": "Different software, currency or multiple files",
-    "reason": "The service covers one QuickBooks Online file in U.S. dollars. If you’re still choosing software, email your question without sending records."
+    "reason": "This check covers one QuickBooks Online file in U.S. dollars. If you’re still choosing software, email your question without sending records."
   },
   {
     "title": "How many accounts do you use?",
@@ -93,7 +111,7 @@ const questions = [
   },
   {
     "title": "How do customers pay?",
-    "help": "Direct payments go into your business checking account in full. Some platforms combine sales and subtract fees before paying you.",
+    "help": "Choose the closest match. For cash sales, you handle the money and provide the sales and deposit records after onboarding.",
     "label": "Deposits",
     "choices": [
       [
@@ -106,14 +124,20 @@ const questions = [
         "Processor deposits after fees",
         "Payment processor deposits net of fees",
         "custom"
+      ],
+      [
+        "cash",
+        "Cash sales or a mix of payment methods",
+        "Recorded cash sales or mixed payment methods",
+        "custom"
       ]
     ],
-    "negative": "Physical cash or other methods",
-    "reason": "We can review direct deposits and documented payment processor payouts. Cash handling and other methods need a different setup."
+    "negative": "",
+    "reason": ""
   },
   {
     "title": "What would you like help with?",
-    "help": "You keep control of invoices, funds and decisions. The starter plan covers monthly reporting only. For payroll, tax work, inventory, debt schedules or trust funds, choose specialized work.",
+    "help": "Choose the main task. You keep control of payments, payroll and all financial decisions.",
     "label": "Scope",
     "choices": [
       [
@@ -132,16 +156,22 @@ const questions = [
         "One-time catch-up or cleanup",
         "One-time catch-up or cleanup",
         "custom"
+      ],
+      [
+        "complex",
+        "Inventory, job costs, POS or payroll reconciliation",
+        "Review inventory, job costs, POS or payroll records for reconciliation",
+        "custom"
       ]
     ],
-    "negative": "Payroll, tax filings or other specialized work",
-    "reason": "Books by Shane handles bookkeeping and management reports. Payroll, tax filings, assurance and specialized accounting need a provider who offers that work."
+    "negative": "Tax filing, audits, running payroll or moving money",
+    "reason": "Books by Shane provides bookkeeping and management reports. You’ll need a separate provider for tax filing, audits, payroll processing or moving money."
   }
 ];
 const unknown = 'Unsure';
 const beginning = 'Books by Shane | Monthly inquiry';
 const customHeading = 'Books by Shane | Custom inquiry';
-const ending = 'Please reply in writing.';
+const ending = 'Last month reconciled (or unsure): \nPlease reply in writing.';
 function fitResult(answers) {
   const decline = answers.indexOf('no');
   if (decline !== -1) return {
@@ -159,7 +189,7 @@ function fitResult(answers) {
     if (a !== 'unsure') {
       if (q.choices.length === 0) {
         if (!/^(?:0|[1-9][0-9]{0,3})$/.test(a)) throw new Error('Invalid count');
-        if (Number(a) > 50) custom = true;
+        if (Number(a) > 75) custom = true;
         line = a + ' posted ' + (a === '1' ? 'line' : 'lines');
       } else {
         const choice = q.choices.find(row => row[0] === a);
@@ -174,7 +204,7 @@ function fitResult(answers) {
   const subject = custom ? 'Custom bookkeeping inquiry' : unsure ? 'Monthly bookkeeping question' : 'Monthly bookkeeping quote request';
   return {
     title: custom ? 'Request a custom quote' : unsure ? 'Ask for clarification' : 'Ready for your written quote',
-    text: custom ? 'This work gets a tailored fixed-fee scope and price. Review the draft below, then send it for a written response. No records or account access needed.' : unsure ? 'Your draft marks the details still to confirm. Review it and send it for written guidance. No documents needed.'
+    text: custom ? 'This work gets a tailored fixed-fee scope and price. Add your last reconciled month in the email draft for a faster written reply. No records or account access needed.' : unsure ? 'Your draft marks the details still to confirm. Review it and send it for written guidance. No documents needed.'
       : 'Send this draft to receive a clear fixed monthly quote in writing. There’s no commitment.',
     target:'mailto:hello@booksbyshane.com?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(draft.replaceAll('\n','\r\n')),
