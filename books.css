@@ -181,6 +181,7 @@ textarea {display:block;line-height:1.45;resize:vertical;margin-top:.5rem;min-he
 .custom-work p {font-size:1.0625rem;margin-top:.65rem;max-width:42em;color:#e2ede5}
 .custom-work .action {background:var(--paper);color:var(--forest);flex-shrink:0;text-align:center}
 .custom-work .action:hover {background:#ffca93;color:var(--forest)}
+#firms {scroll-margin-top:0}
 .unpaid-option {display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;color:var(--forest);font-size:1rem;line-height:1.45;font-weight:600;margin:1.1rem 0 .65rem}
 .unpaid-option input {appearance:auto;width:1.15rem;height:1.15rem;accent-color:var(--forest);flex-shrink:0;margin:.13rem 0 0}
 #outstanding[hidden] {display:none}
