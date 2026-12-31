@@ -33,7 +33,7 @@
     if (gross === null) return { missing: 'gross', warning: 'Enter the card payments for this payout.' };
     const signed = (adjustment || 0) * (row.direction === 'add' ? 1 : -1);
     const due = gross - (refunds || 0) - (fees || 0) + signed;
-    if (due < 0) return { warning: 'The net amount is negative. Check the deductions or review a bank debit separately.' };
+    if (due < 0) return { warning: 'The deductions are higher than the sales. Check the amounts or review the bank charge separately.' };
     if (!(gross || refunds || fees || signed || bank)) return { warning: 'Enter a payout with activity to compare.' };
     const later = row.later && bank !== null && bank > 0;
     const difference = due - (bank || 0);
@@ -136,8 +136,8 @@
     set('period', isExample ? 'Nov 30' : 'Month-end');
     set('count', countString(count) + ' · USD');
     set('mode-note', isExample
-      ? (changed ? 'Edited studio example. Reset to restore the original three payouts.' : 'Fictional studio, November 30. Payout 3 arrived December 2. Try changing its deposit.')
-      : 'Use one month-end and enter positive USD amounts. Blank payouts are skipped. Leaving the page clears your figures.');
+      ? (changed ? 'Edited studio example. Reset to restore the original three payouts.' : 'The studio’s last November payout arrived December 2. Try changing the deposit amount.')
+      : 'Enter one month of payouts in U.S. dollars. Leaving the page clears the amounts.');
     for (const key of fields) {
       const bad = line.invalid?.includes(key) || line.missing === key;
       const problem = get('err-' + key);
@@ -150,8 +150,8 @@
     get('later').disabled = !(parse(rows[index].bank) > 0);
     if (get('later').disabled) get('later').checked = false;
     get('batch-result').classList.toggle('attention', !!(line.warning || line.pending || line.open));
-    set('batch-result', line.blank ? 'Start with the gross card payments for one payout.'
-      : line.warning || (line.pending ? 'Bank amount unconfirmed. Check the statement for this payout.'
+    set('batch-result', line.blank ? 'Enter the card sales before fees and refunds.'
+      : line.warning || (line.pending ? 'Check your bank statement for this deposit.'
       : line.open ? 'Deposit is ' + money(line.open) + (line.difference > 0 ? ' below' : ' above') + ' the expected amount.'
       : line.later ? 'Amount matches. The deposit posted after month-end.' : 'Amount matches by month-end.'));
     for (const key of totals) set('sum-' + key, hasTotals ? money(sum[key]) : '—');
@@ -160,8 +160,8 @@
     else if (blocked) conclusion = 'Totals are paused until the flagged entries are corrected.';
     else if (check.length) {
       conclusion = countString(check.length) + (check.length === 1 ? ' needs' : ' need') + ' review.';
-      conclusion += missing ? ' Confirm missing deposits before treating them as timing differences.'
-        : ' Check the batch details and bank references. Each difference counts separately.';
+      conclusion += missing ? ' Check when each missing deposit reached your bank.'
+        : ' Compare each payout with your bank statement. The differences are counted separately.';
     } else {
       conclusion = count === 1 ? 'The amount matches.' : 'All ' + count + ' amounts match.';
       conclusion += sum.after ? ' The bank received ' + money(sum.after) + ' after month-end.'

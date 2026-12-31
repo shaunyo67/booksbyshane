@@ -3,22 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payout reconciliation calculator for card payments | Books by Shane</title>
+<title>Payout Checker for card payments and bank deposits | Books by Shane</title>
 <meta name="description" content="Free payout checker for U.S. small businesses. Match card payments, refunds and fees to bank deposits by batch, including deposits that arrive next month.">
 <link rel="canonical" href="https://www.booksbyshane.com/payouts">
 <meta property="og:site_name" content="Books by Shane">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Why is the deposit smaller? | Books by Shane">
+<meta property="og:title" content="Payout Checker for card sales | Books by Shane">
 <meta property="og:description" content="Try the free payout checker. See which fees, refunds and later deposits explain the difference.">
 <meta property="og:url" content="https://www.booksbyshane.com/payouts">
-<meta property="og:image" content="https://www.booksbyshane.com/ledger.webp">
-<meta property="og:image:alt" content="An open ledger, a pencil and a cup of coffee.">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://www.booksbyshane.com/payouts#page",
   "url": "https://www.booksbyshane.com/payouts",
-  "name": "Payout reconciliation calculator for card payments | Books by Shane",
+  "name": "Payout Checker for card payments and bank deposits | Books by Shane",
   "description": "Free payout checker for U.S. small businesses. Match card payments, refunds and fees to bank deposits by batch, including deposits that arrive next month.",
   "inLanguage": "en-US",
   "isAccessibleForFree": true,
@@ -35,45 +33,44 @@
     "url": "https://www.booksbyshane.com/"
   }
 }</script>
-<meta name="theme-color" content="#fbf9f1">
+<meta name="theme-color" content="#fffefa">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" as="font" href="/type/fraunces.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="/type/fraunces-italic.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/type/dm.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/books.css">
-<link rel="stylesheet" href="/payouts.css">
-<script defer src="/payouts.js"></script>
+<link rel="stylesheet" href="/books.css?v=10">
+<link rel="stylesheet" href="/payouts.css?v=10">
+<script defer src="/payouts.js?v=10"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast">
- <div class="wrap head-inner">
-  <a href="/" class="brand" aria-label="Books by Shane home"><img src="/mark.svg" width="40" height="40" alt="">Books by Shane</a>
-  <a class="plain-link" href="/#service">Services &amp; pricing</a>
-  <a class="action compact" href="/?quote#contact">Get a quote</a>
- </div>
+<header class="mast wrap">
+ <a href="/" class="brand" aria-label="Books by Shane home"><img src="/mark.svg" width="34" height="34" alt="">Books by Shane</a>
+ <nav id="main-nav" aria-label="Main">
+  <a href="/#about">About Shane</a>
+  <a href="/#tools">Free tools</a>
+  <a href="/#contact">Get a quote</a>
+ </nav>
 </header>
 <main id="main">
+ <div class="tool-head wrap">
+  <div>
+   <div class="crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#tools">Free tools</a></div>
+   <h1 id="title">Payout Checker</h1>
+   <p>Check why a deposit is smaller than your card sales. Try the example or enter your own amounts.</p>
+  </div>
+  <a class="plain-link" href="#help">Where to find the numbers ↓</a>
+ </div>
  <div class="wrap">
-  <section class="opening" aria-labelledby="title">
-   <div>
-    <p class="eyebrow">Free payout checker</p>
-    <h1 id="title">Why is the deposit <em>smaller?</em></h1>
-   </div>
-   <div class="guide">
-    <p>Compare card payments with bank deposits, one payout at a time. See what went to fees, what arrived later and what still needs a look.</p>
-    <a class="plain-link" href="#help">Where to find the numbers</a>
-   </div>
-  </section>
   <noscript><p class="fallback">Turn on JavaScript to use the calculator. The example and instructions below work without it.</p></noscript>
   <div class="checker" id="checker" hidden>
-   <section aria-label="Payout details" class="entry">
+   <section aria-label="Enter payout details" class="entry">
     <div class="switches" role="group" aria-label="Choose a worksheet">
      <button type="button" id="example" aria-pressed="true">Studio example</button>
      <button type="button" id="mine" aria-pressed="false">My payouts</button>
     </div>
-    <p id="mode-note" class="fine"></p>
+    <p id="mode-note" aria-live="polite" class="fine"></p>
+    <a href="#totals" class="jump-results">See totals ↓</a>
     <div class="batch-controls">
      <div class="batch-title">
       <label for="batch">Payout</label>
@@ -115,7 +112,7 @@
      </div>
      <label class="timing"><input type="checkbox" id="later" autocomplete="off">This deposit posted after month-end</label>
     </fieldset>
-    <p id="batch-result"></p>
+    <p id="batch-result" role="status"></p>
     <div class="manage">
      <button type="button" id="drop" class="plain-link">Remove payout</button>
      <button type="button" id="reset" class="plain-link">Reset example</button>
@@ -126,7 +123,7 @@
      <button type="button" id="yes" class="plain-link">Confirm</button>
     </div>
    </section>
-   <section class="review" aria-label="Totals and differences">
+   <section class="review" id="totals" aria-label="Totals and differences">
     <figure class="slip">
      <figcaption><span id="sheet-label">Photo studio</span><span id="period">Nov 30</span></figcaption>
      <div class="receipt">
@@ -147,8 +144,9 @@
       <div id="issues" aria-label="Payouts to check"></div>
      </div>
     </figure>
+    <a href="#checker" class="jump-results">Edit payouts ↑</a>
     <div class="under">
-     <p class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Calculations stay on this page. No uploads or sign-in. The quote request leaves out your figures.</p>
+     <p class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>The numbers stay on this page. Print a copy before you leave if you want to keep them.</p>
      <button class="plain-link" type="button" id="print">Print worksheet</button>
     </div>
    </section>
@@ -156,60 +154,57 @@
   </div>
  </div>
 
- <section class="about" id="help" aria-labelledby="guide-title">
+ <section class="directions-block" id="help" aria-labelledby="guide-title">
   <div class="wrap directions">
    <div>
-    <p class="eyebrow">How to use it</p>
-    <h2 id="guide-title">Start with a <em>payout.</em></h2>
-    <p>Choose one month-end. Use the same set of USD payouts for every part of the check. Keep each payout separate, even when two deposits arrive on the same day.</p>
-    <a class="plain-link" href="#checker">Back to calculator</a>
+    <h2 id="guide-title">Where to find the numbers</h2>
+    <p>Check one month at a time. Enter each payout separately, even when two deposits arrive on the same day.</p>
+    <a class="plain-link" href="#checker">Back to Payout Checker ↑</a>
    </div>
    <ol class="steps">
-    <li><strong>Find the batch.</strong> Open the processor’s itemized payout report. Enter just the card payments included in that payout. Leave unpaid invoices out.</li>
-    <li><strong>Trace deductions.</strong> Enter refunds and withheld fees as positive amounts. Use the adjustment only for a documented change, such as a reserve hold or release. Leave it blank otherwise.</li>
-    <li><strong>Match the bank.</strong> Find the actual deposit using the transfer reference and posting date. If it cleared the following month, check the box. Leave a missing deposit blank until you find it.</li>
+    <li><strong>Card payments.</strong> Find one payout number in your card company’s report. Enter the sales included in that payout.</li>
+    <li><strong>Refunds and fees.</strong> Use positive numbers. Only add an adjustment if you can point to it in the report.</li>
+    <li><strong>Bank deposit.</strong> Check the amount and date on your bank statement. Tick the box if the deposit came in the following month. Leave the amount blank if you can’t find it.</li>
    </ol>
   </div>
  </section>
-
- <section class="faq wrap" aria-labelledby="faq-title">
-  <div>
-   <p class="eyebrow">Reading the result</p>
-   <h2 id="faq-title">What counts <em>as a match?</em></h2>
-  </div>
+ <section class="faq wrap" id="questions" aria-labelledby="faq-title">
+  <div><h2 id="faq-title">Payout questions</h2><a class="plain-link" href="/year-end">Year-end checklist →</a></div>
   <div class="faq-list">
    <details open><summary>How does the studio example work?</summary>
-    <p>A fictional photo studio took $6,310 in card payments. Subtract a $100 refund and $189.30 in fees and the three payouts should total $6,020.70.</p>
-    <p>By November 30, the bank had received $2,619 and $2,092.20. The other $1,309.50 posted December 2. All three amounts match. The difference at month-end comes from timing.</p>
+    <p>The studio collected $6,310. Subtract a $100 refund and $189.30 in fees to get $6,020.70. Two deposits totaling $4,711.20 arrived in November. The last $1,309.50 arrived December 2.</p>
    </details>
    <details><summary>What if a December payout reaches the bank in January?</summary>
-    <p>Suppose a shop takes $1,000 in card payments on December 31. Its processor withholds $30 in fees and deposits $970 on January 2. The $30 explains the difference in amount. The January posting date explains why the $970 is missing from December’s bank statement.</p>
-    <p>Match the processor’s payout ID to the January deposit. In the <a href="/payouts#checker">free payout checker</a>, enter the $970 deposit and mark it as posted after month-end. If you haven’t found it, leave the deposit blank. Keep the report and posting date together for your tax preparer. For the rest of the month, use the <a href="/year-end">free year-end checklist</a>.</p>
+    <p>For $1,000 in sales with $30 in fees, look for a $970 deposit. If you find it in January, enter $970 and mark it as posted after month-end. Keep the payout ID and dates together for your tax preparer.</p>
    </details>
-   <details><summary>Why check each payout separately?</summary>
-    <p>A deposit that’s $10 short and another that’s $10 over can hide each other. The amount to check adds both differences without canceling them. In that example it shows $20 to investigate, even though the total cash agrees.</p>
-    <p>A blank bank deposit leaves the expected amount open. Use zero only for a confirmed zero amount. Matching amounts alone can’t confirm the right dates, accounts or entries in your books.</p>
+   <details><summary>Why can there be a difference when my total matches?</summary>
+    <p>A $10 shortage on one payout can hide a $10 excess on another. The checker shows $20 to investigate. Leave missing deposits blank. Use zero only for a confirmed zero deposit.</p>
    </details>
    <details><summary>What about Stripe or Square?</summary>
-    <p>For automatic Stripe payouts, use the <a href="https://docs.stripe.com/reports/payout-reconciliation" target="_blank" rel="noreferrer noopener">payout reconciliation report</a>. If you move money manually, trace the items using your <a href="https://docs.stripe.com/reports/balance" target="_blank" rel="noreferrer noopener">Stripe balance report</a> first. For Square, start with <a href="https://squareup.com/help/us/en/article/8328-troubleshoot-missing-transfers" target="_blank" rel="noreferrer noopener">Square’s guide to tracking transfers</a>.</p>
+    <p>For automatic Stripe payouts, use the <a href="https://docs.stripe.com/reports/payout-reconciliation" rel="noreferrer">payout reconciliation report</a>. If you move money manually, trace the items using your <a href="https://docs.stripe.com/reports/balance" rel="noreferrer">Stripe balance report</a> first. For Square, start with <a href="https://squareup.com/help/us/en/article/8328-troubleshoot-missing-transfers" rel="noreferrer">Square’s guide to tracking transfers</a>.</p>
    </details>
    <details><summary>What should I leave out?</summary>
     <p>Use up to 20 identified USD payouts, with one bank deposit per payout. Check split transfers, bank debits, currency conversions and processor balances that haven’t been paid out separately. Never add an adjustment just to make the totals agree.</p>
    </details>
   </div>
  </section>
- <section class="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-   <p class="eyebrow">Books by Shane</p>
-   <h2 id="contact-title">Want help matching deposits?</h2>
-   <p>Processor reconciliation gets a separate written quote. Tell us how you get paid and where you left off. A short email is enough to start.</p>
-   <div class="actions"><a class="action mail" href="/?quote#contact">Request a written quote</a><a href="/#example" class="plain-link">See a sample month</a></div>
+ <section id="contact" class="wrap contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Need help matching deposits?</h2>
+  <div><p>Tell me how your customers pay you. Email <a href="mailto:hello@booksbyshane.com">hello@booksbyshane.com</a> or <a href="/?quote#contact">get help writing your email</a>.</p>
+   <p class="fine">Please leave out bank statements, account numbers and passwords.</p>
   </div>
  </section>
 </main>
-<footer class="wrap"><a href="/" class="brand"><img src="/mark.svg" width="40" height="40" alt="">Books by Shane</a><span>© 2026 Books by Shane</span><a href="#top" class="plain-link">Back to top</a></footer>
-<div class="wrap fine" role="note" aria-label="About the practice">
- <p><a href="https://proadvisor.intuit.com/app/accountant/search?searchId=knwyj0z3iocg" rel="noreferrer">View Shane’s Advanced ProAdvisor profile</a>. Books by Shane is an independent bookkeeping practice, not affiliated with or endorsed by Intuit.</p>
-</div>
+<footer class="wrap">
+ <div class="foot-links">
+  <a href="mailto:hello@booksbyshane.com">hello@booksbyshane.com</a>
+  <a href="/#firms">For accounting firms</a>
+  <a href="#top">Back to top ↑</a>
+ </div>
+ <div class="fine legal">
+  <p>Books by Shane is an independent bookkeeping practice in Clearwater, FL. It is not affiliated with or endorsed by Intuit. <a href="https://proadvisor.intuit.com/app/accountant/search?searchId=knwyj0z3iocg" rel="noreferrer">Shane’s ProAdvisor profile</a>.</p>
+  <p>Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc. used with permission under the QuickBooks ProAdvisor Agreement.</p>
+ </div>
+</footer>
 </body>
 </html>

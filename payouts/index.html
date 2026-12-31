@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout Checker for card payments and bank deposits | Books by Shane</title>
+<meta name="description" content="Free payout checker for U.S. small businesses. Match card payments, refunds and fees to bank deposits by batch, including deposits that arrive next month.">
+<link rel="canonical" href="https://www.booksbyshane.com/payouts">
+<meta property="og:site_name" content="Books by Shane">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payout Checker for card sales | Books by Shane">
+<meta property="og:description" content="Try the free payout checker. See which fees, refunds and later deposits explain the difference.">
+<meta property="og:url" content="https://www.booksbyshane.com/payouts">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.booksbyshane.com/payouts#page",
+  "url": "https://www.booksbyshane.com/payouts",
+  "name": "Payout Checker for card payments and bank deposits | Books by Shane",
+  "description": "Free payout checker for U.S. small businesses. Match card payments, refunds and fees to bank deposits by batch, including deposits that arrive next month.",
+  "inLanguage": "en-US",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.booksbyshane.com/#site",
+    "name": "Books by Shane",
+    "url": "https://www.booksbyshane.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://www.booksbyshane.com/#practice",
+    "name": "Books by Shane",
+    "url": "https://www.booksbyshane.com/"
+  }
+}</script>
+<meta name="theme-color" content="#fffefa">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="preload" as="font" href="/type/fraunces.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/type/dm.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/books.css?v=10">
+<link rel="stylesheet" href="/payouts.css?v=10">
+<script defer src="/payouts.js?v=10"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+ <a href="/" class="brand" aria-label="Books by Shane home"><img src="/mark.svg" width="34" height="34" alt="">Books by Shane</a>
+ <nav id="main-nav" aria-label="Main">
+  <a href="/#about">About Shane</a>
+  <a href="/#tools">Free tools</a>
+  <a href="/#contact">Get a quote</a>
+ </nav>
+</header>
+<main id="main">
+ <div class="tool-head wrap">
+  <div>
+   <div class="crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#tools">Free tools</a></div>
+   <h1 id="title">Payout Checker</h1>
+   <p>Check why a deposit is smaller than your card sales. Try the example or enter your own amounts.</p>
+  </div>
+  <a class="plain-link" href="#help">Where to find the numbers ↓</a>
+ </div>
+ <div class="wrap">
+  <noscript><p class="fallback">Turn on JavaScript to use the calculator. The example and instructions below work without it.</p></noscript>
+  <div class="checker" id="checker" hidden>
+   <section aria-label="Enter payout details" class="entry">
+    <div class="switches" role="group" aria-label="Choose a worksheet">
+     <button type="button" id="example" aria-pressed="true">Studio example</button>
+     <button type="button" id="mine" aria-pressed="false">My payouts</button>
+    </div>
+    <p id="mode-note" aria-live="polite" class="fine"></p>
+    <a href="#totals" class="jump-results">See totals ↓</a>
+    <div class="batch-controls">
+     <div class="batch-title">
+      <label for="batch">Payout</label>
+      <select id="batch" autocomplete="off"></select>
+     </div>
+     <button type="button" id="add" class="plain-link">+ Add payout</button>
+    </div>
+    <fieldset id="amounts" aria-describedby="mode-note">
+     <legend class="sr">Amounts in U.S. dollars</legend>
+     <div class="field">
+      <label for="gross">Card payments <small>Before refunds and fees</small></label>
+      <span class="amount"><input id="gross" inputmode="decimal" type="text" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="err-gross"></span>
+      <span class="problem" id="err-gross" hidden></span>
+     </div>
+     <div class="field">
+      <label for="refunds">Refunds</label>
+      <span class="amount"><input id="refunds" inputmode="decimal" type="text" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="err-refunds"></span>
+      <span class="problem" id="err-refunds" hidden></span>
+     </div>
+     <div class="field">
+      <label for="fees">Fees withheld</label>
+      <span class="amount"><input id="fees" inputmode="decimal" type="text" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="err-fees"></span>
+      <span class="problem" id="err-fees" hidden></span>
+     </div>
+     <div class="field">
+      <div><label for="adjustment">Other adjustment</label>
+       <select id="direction" aria-label="Adjustment direction" autocomplete="off">
+        <option value="subtract">Subtract</option><option value="add">Add</option>
+       </select>
+      </div>
+      <span class="amount"><input id="adjustment" inputmode="decimal" type="text" autocomplete="off" spellcheck="false" placeholder="0.00" aria-describedby="err-adjustment"></span>
+      <span class="problem" id="err-adjustment" hidden></span>
+     </div>
+     <div class="field subtotal"><span>Expected deposit</span><output id="expected" for="gross refunds fees adjustment direction">—</output></div>
+     <div class="field">
+      <label for="bank">Bank deposit <small>Leave blank if unconfirmed</small></label>
+      <span class="amount"><input id="bank" inputmode="decimal" type="text" autocomplete="off" spellcheck="false" placeholder="Unknown" aria-describedby="err-bank"></span>
+      <span class="problem" id="err-bank" hidden></span>
+     </div>
+     <label class="timing"><input type="checkbox" id="later" autocomplete="off">This deposit posted after month-end</label>
+    </fieldset>
+    <p id="batch-result" role="status"></p>
+    <div class="manage">
+     <button type="button" id="drop" class="plain-link">Remove payout</button>
+     <button type="button" id="reset" class="plain-link">Reset example</button>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+     <p id="confirm-text"></p>
+     <button type="button" id="cancel" class="action">Cancel</button>
+     <button type="button" id="yes" class="plain-link">Confirm</button>
+    </div>
+   </section>
+   <section class="review" id="totals" aria-label="Totals and differences">
+    <figure class="slip">
+     <figcaption><span id="sheet-label">Photo studio</span><span id="period">Nov 30</span></figcaption>
+     <div class="receipt">
+      <p class="fine" id="count"></p>
+      <dl>
+       <div><dt>Card payments</dt><dd id="sum-gross">—</dd></div>
+       <div><dt>Refunds</dt><dd id="sum-refunds">—</dd></div>
+       <div><dt>Fees withheld</dt><dd id="sum-fees">—</dd></div>
+       <div><dt>Adjustments</dt><dd id="sum-adjustment">—</dd></div>
+       <div class="total"><dt>Expected deposits</dt><dd id="sum-due">—</dd></div>
+      </dl>
+      <dl class="balance">
+       <div><dt>In bank by month-end</dt><dd id="sum-arrived">—</dd></div>
+       <div><dt>Confirmed later</dt><dd id="sum-after">—</dd></div>
+       <div class="total"><dt>Amount to check</dt><dd id="sum-open">—</dd></div>
+      </dl>
+      <p id="conclusion" role="status" aria-atomic="true"></p>
+      <div id="issues" aria-label="Payouts to check"></div>
+     </div>
+    </figure>
+    <a href="#checker" class="jump-results">Edit payouts ↑</a>
+    <div class="under">
+     <p class="fine"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>The numbers stay on this page. Print a copy before you leave if you want to keep them.</p>
+     <button class="plain-link" type="button" id="print">Print worksheet</button>
+    </div>
+   </section>
+   <section id="paper" hidden aria-hidden="true"></section>
+  </div>
+ </div>
+
+ <section class="directions-block" id="help" aria-labelledby="guide-title">
+  <div class="wrap directions">
+   <div>
+    <h2 id="guide-title">Where to find the numbers</h2>
+    <p>Check one month at a time. Enter each payout separately, even when two deposits arrive on the same day.</p>
+    <a class="plain-link" href="#checker">Back to Payout Checker ↑</a>
+   </div>
+   <ol class="steps">
+    <li><strong>Card payments.</strong> Find one payout number in your card company’s report. Enter the sales included in that payout.</li>
+    <li><strong>Refunds and fees.</strong> Use positive numbers. Only add an adjustment if you can point to it in the report.</li>
+    <li><strong>Bank deposit.</strong> Check the amount and date on your bank statement. Tick the box if the deposit came in the following month. Leave the amount blank if you can’t find it.</li>
+   </ol>
+  </div>
+ </section>
+ <section class="faq wrap" id="questions" aria-labelledby="faq-title">
+  <div><h2 id="faq-title">Payout questions</h2><a class="plain-link" href="/year-end">Year-end checklist →</a></div>
+  <div class="faq-list">
+   <details open><summary>How does the studio example work?</summary>
+    <p>The studio collected $6,310. Subtract a $100 refund and $189.30 in fees to get $6,020.70. Two deposits totaling $4,711.20 arrived in November. The last $1,309.50 arrived December 2.</p>
+   </details>
+   <details><summary>What if a December payout reaches the bank in January?</summary>
+    <p>For $1,000 in sales with $30 in fees, look for a $970 deposit. If you find it in January, enter $970 and mark it as posted after month-end. Keep the payout ID and dates together for your tax preparer.</p>
+   </details>
+   <details><summary>Why can there be a difference when my total matches?</summary>
+    <p>A $10 shortage on one payout can hide a $10 excess on another. The checker shows $20 to investigate. Leave missing deposits blank. Use zero only for a confirmed zero deposit.</p>
+   </details>
+   <details><summary>What about Stripe or Square?</summary>
+    <p>For automatic Stripe payouts, use the <a href="https://docs.stripe.com/reports/payout-reconciliation" rel="noreferrer">payout reconciliation report</a>. If you move money manually, trace the items using your <a href="https://docs.stripe.com/reports/balance" rel="noreferrer">Stripe balance report</a> first. For Square, start with <a href="https://squareup.com/help/us/en/article/8328-troubleshoot-missing-transfers" rel="noreferrer">Square’s guide to tracking transfers</a>.</p>
+   </details>
+   <details><summary>What should I leave out?</summary>
+    <p>Use up to 20 identified USD payouts, with one bank deposit per payout. Check split transfers, bank debits, currency conversions and processor balances that haven’t been paid out separately. Never add an adjustment just to make the totals agree.</p>
+   </details>
+  </div>
+ </section>
+ <section id="contact" class="wrap contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Need help matching deposits?</h2>
+  <div><p>Tell me how your customers pay you. Email <a href="mailto:hello@booksbyshane.com">hello@booksbyshane.com</a> or <a href="/?quote#contact">get help writing your email</a>.</p>
+   <p class="fine">Please leave out bank statements, account numbers and passwords.</p>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <div class="foot-links">
+  <a href="mailto:hello@booksbyshane.com">hello@booksbyshane.com</a>
+  <a href="/#firms">For accounting firms</a>
+  <a href="#top">Back to top ↑</a>
+ </div>
+ <div class="fine legal">
+  <p>Books by Shane is an independent bookkeeping practice in Clearwater, FL. It is not affiliated with or endorsed by Intuit. <a href="https://proadvisor.intuit.com/app/accountant/search?searchId=knwyj0z3iocg" rel="noreferrer">Shane’s ProAdvisor profile</a>.</p>
+  <p>Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc. used with permission under the QuickBooks ProAdvisor Agreement.</p>
+ </div>
+</footer>
+</body>
+</html>

@@ -3,181 +3,96 @@
 // The six choices stay in memory until the visitor chooses to open or copy a draft.
 const questions = [
   {
-    "title": "Which describes your business?",
-    "help": "For a U.S. business, choose the closest match. You can add your industry when you open the email draft.",
-    "label": "Business",
-    "choices": [
-      [
-        "consult",
-        "Consulting",
-        "U.S. consultant"
-      ],
-      [
-        "design",
-        "Design",
-        "U.S. design business"
-      ],
-      [
-        "service",
-        "Other solo service",
-        "U.S. solo service business"
-      ],
-      [
-        "restaurant",
-        "Restaurant or hospitality",
-        "U.S. restaurant or hospitality business",
-        "custom"
-      ],
-      [
-        "contractor",
-        "Contracting or construction",
-        "U.S. contractor or construction business",
-        "custom"
-      ],
-      [
-        "retail",
-        "Retail or e-commerce",
-        "U.S. retail or e-commerce business",
-        "custom"
-      ],
-      [
-        "team",
-        "Another U.S. business or nonprofit",
-        "Other U.S. business or nonprofit",
-        "custom"
-      ]
+    title: "What kind of business do you run?",
+    help: "Choose the closest match. You can edit the email later.",
+    label: "Business",
+    choices: [
+      ["consult", "Consulting", "U.S. consultant"],
+      ["design", "Design", "U.S. design business"],
+      ["service", "Other service business", "U.S. service business"],
+      ["restaurant", "Restaurant or hospitality", "U.S. restaurant or hospitality business", "custom"],
+      ["contractor", "Contracting or construction", "U.S. contractor or construction business", "custom"],
+      ["retail", "Retail or e-commerce", "U.S. retail or e-commerce business", "custom"],
+      ["team", "Something else in the U.S.", "Other U.S. business or nonprofit", "custom"]
     ],
-    "negative": "Outside the U.S.",
-    "reason": "Books by Shane serves U.S. businesses. Please keep records and account details private."
+    negative: "Outside the U.S.",
+    reason: "Books by Shane serves U.S. businesses. Please keep records and account details private."
   },
   {
-    "title": "How are your books set up?",
-    "help": "For one QuickBooks Online file in U.S. dollars, choose the closest match. Current means reconciled through the last completed period without unexplained differences.",
-    "label": "Books",
-    "choices": [
-      [
-        "qbo",
-        "Cash basis, up to date",
-        "Current QuickBooks Online, cash basis, USD, reconciled"
-      ],
-      [
-        "accrual",
-        "Accrual basis, up to date",
-        "Current QuickBooks Online, accrual basis, USD, reconciled",
-        "custom"
-      ],
-      [
-        "behind",
-        "I need catch-up work in QuickBooks Online",
-        "QuickBooks Online in USD, catch-up or cleanup needed",
-        "custom"
-      ]
+    title: "Do you use QuickBooks Online?",
+    help: "Choose the closest match.",
+    label: "My books",
+    choices: [
+      ["qbo", "Yes, my books are up to date", "I use QuickBooks Online and my books are up to date"],
+      ["current", "Yes, I’d like someone to check my work", "I use QuickBooks Online and would like my work checked", "custom"],
+      ["behind", "Yes, but I’m behind", "I use QuickBooks Online and need to catch up", "custom"],
+      ["new", "No, I use something else or haven’t started", "I don’t use QuickBooks Online yet. Would your service fit?", "custom"]
     ],
-    "negative": "Different software, currency or multiple files",
-    "reason": "This check covers one QuickBooks Online file in U.S. dollars. If you’re still choosing software, email your question without sending records."
+    negative: "I have multiple files or use another currency",
+    reason: "This service covers one set of books in U.S. dollars. If you need help deciding what fits, email hello@booksbyshane.com with a short description."
   },
   {
-    "title": "How many accounts do you use?",
-    "help": "Count business accounts only. These options assume personal spending stays separate.",
-    "label": "Accounts",
-    "choices": [
-      [
-        "checking",
-        "One checking account only",
-        "One separate checking account, no card"
-      ],
-      [
-        "card",
-        "One checking account and one credit card",
-        "One separate checking account and one business card"
-      ],
-      [
-        "multiple",
-        "More business bank or card accounts",
-        "Additional separate business accounts or cards",
-        "custom"
-      ]
+    title: "How many bank accounts and credit cards do you use?",
+    help: "Count the ones you use for your business.",
+    label: "Accounts",
+    choices: [
+      ["checking", "One bank account, no credit cards", "One bank account, no credit cards"],
+      ["card", "One bank account and one credit card", "One bank account and one credit card"],
+      ["multiple", "Two or more bank accounts or cards", "Several bank accounts or cards", "custom"],
+      ["other", "Another combination", "Another combination of accounts or cards", "custom"]
     ],
-    "negative": "Personal and business funds are mixed",
-    "reason": "This service requires separate business accounts. Please keep financial documents and login details out of email."
+    negative: "I mix business and personal spending",
+    reason: "I work with separate business accounts. If you’re unsure how to get started, email hello@booksbyshane.com. Please leave out account numbers and records."
   },
   {
-    "title": "How many transactions?",
-    "help": "Count posted lines across your bank and card statements in the busiest of the past three months. Count each side of a transfer. If you’re unsure, choose that option below.",
-    "label": "Busiest month",
-    "choices": [],
-    "negative": "",
-    "reason": ""
+    title: "About how many payments come in and go out in a busy month?",
+    help: "Count each payment once. An estimate is fine.",
+    label: "Busy month",
+    choices: [],
+    negative: "",
+    reason: ""
   },
   {
-    "title": "How do customers pay?",
-    "help": "Choose the closest match. For cash sales, you handle the money and provide the sales and deposit records after onboarding.",
-    "label": "Deposits",
-    "choices": [
-      [
-        "direct",
-        "Direct payments in full",
-        "Direct to checking, no cash or net payouts"
-      ],
-      [
-        "payouts",
-        "Processor deposits after fees",
-        "Payment processor deposits net of fees",
-        "custom"
-      ],
-      [
-        "cash",
-        "Cash sales or a mix of payment methods",
-        "Recorded cash sales or mixed payment methods",
-        "custom"
-      ]
+    title: "How do customers pay you?",
+    help: "Choose the closest match.",
+    label: "Deposits",
+    choices: [
+      ["direct", "Customers pay me directly", "Customers pay me directly"],
+      ["payouts", "The card company takes out fees first", "Card deposits arrive with fees taken out", "custom"],
+      ["cash", "Cash or a mix of payment methods", "Cash or a mix of payment methods", "custom"]
     ],
-    "negative": "",
-    "reason": ""
+    negative: "",
+    reason: ""
   },
   {
-    "title": "What would you like help with?",
-    "help": "Choose the main task. You keep control of payments, payroll and all financial decisions.",
-    "label": "Scope",
-    "choices": [
-      [
-        "monthly",
-        "Monthly reconciliation and reports",
-        "Monthly reconciliation and owner reports only"
-      ],
-      [
-        "aging",
-        "Monthly books plus unpaid invoice or bill tracking",
-        "Monthly reports and receivables or payables tracking",
-        "custom"
-      ],
-      [
-        "project",
-        "One-time catch-up or cleanup",
-        "One-time catch-up or cleanup",
-        "custom"
-      ],
-      [
-        "complex",
-        "Inventory, job costs, POS or payroll reconciliation",
-        "Review inventory, job costs, POS or payroll records for reconciliation",
-        "custom"
-      ]
+    title: "What would you like help with?",
+    help: "Pick the main thing you need.",
+    label: "I need help with",
+    choices: [
+      ["monthly", "Keeping my books up to date each month", "Monthly bookkeeping and reports"],
+      ["aging", "Keeping track of unpaid bills or invoices", "Tracking unpaid invoices or bills", "custom"],
+      ["project", "Catching up or fixing past months", "One-time catch-up or corrections", "custom"],
+      ["complex", "Checking inventory, job costs or payroll records", "Checking inventory, job costs or payroll records", "custom"]
     ],
-    "negative": "Tax filing, audits, running payroll or moving money",
-    "reason": "Books by Shane provides bookkeeping and management reports. You’ll need a separate provider for tax filing, audits, payroll processing or moving money."
+    negative: "Filing taxes, running payroll, an audit or moving money",
+    reason: "I can organize records and prepare reports. A separate provider handles tax filing, audits, payroll processing and payments."
   }
 ];
-const unknown = 'Unsure';
-const beginning = 'Books by Shane | Monthly inquiry';
-const customHeading = 'Books by Shane | Custom inquiry';
-const ending = 'Last month reconciled (or unsure): \nPlease reply in writing.';
+const beginning = 'Hi Shane, could you quote me for monthly bookkeeping?';
+const customHeading = 'Hi Shane, could you tell me what this would cost?';
+const ending = 'Last month I checked against my bank statement: Unsure';
+function draftLink(subject, body) {
+  // The visitor can edit only the body. Keep recipients and headers fixed.
+  const text = body.replace(/\r\n?|\n/g, '\r\n');
+  return 'mailto:hello@booksbyshane.com?subject=' + encodeURIComponent(subject) +
+    '&body=' + encodeURIComponent(text.toWellFormed ? text.toWellFormed() : text);
+}
 function fitResult(answers) {
   const decline = answers.indexOf('no');
   if (decline !== -1) return {
-    title:'Outside the current service',
+    title:'What I can help with',
     text:questions[decline].reason,
-    target:'#service', label:'Review the service', draft:''
+    target:'#tasks', label:'See what I do each month', draft:''
   };
   if (answers.length < questions.length) return null;
   if (answers.length !== questions.length) throw new Error('Incorrect number of answers');
@@ -185,30 +100,30 @@ function fitResult(answers) {
   let custom = false;
   const lines = questions.map((q,i) => {
     const a = answers[i];
-    let line = unknown;
-    if (a !== 'unsure') {
-      if (q.choices.length === 0) {
-        if (!/^(?:0|[1-9][0-9]{0,3})$/.test(a)) throw new Error('Invalid count');
-        if (Number(a) > 75) custom = true;
-        line = a + ' posted ' + (a === '1' ? 'line' : 'lines');
-      } else {
-        const choice = q.choices.find(row => row[0] === a);
-        if (!choice) throw new Error('Invalid selection');
-        if (choice[3] === 'custom') custom = true;
-        line = choice[2];
-      }
+    if (a === 'unsure') return '';
+    let line;
+    if (q.choices.length === 0) {
+      if (!/^(?:0|[1-9][0-9]{0,3})$/.test(a)) throw new Error('Invalid count');
+      if (Number(a) > 75) custom = true;
+      line = 'About ' + a + (a === '1' ? ' payment' : ' payments') + ' in and out';
+    } else {
+      const choice = q.choices.find(row => row[0] === a);
+      if (!choice) throw new Error('Invalid selection');
+      if (choice[3] === 'custom') custom = true;
+      line = choice[2];
     }
     return q.label + ': ' + line;
   });
-  const draft = [custom ? customHeading : beginning, ...lines, ending].join('\n');
-  const subject = custom ? 'Custom bookkeeping inquiry' : unsure ? 'Monthly bookkeeping question' : 'Monthly bookkeeping quote request';
+  const details = lines.filter(Boolean);
+  const draft = details.length
+    ? [custom || unsure ? customHeading : beginning, '', ...details, ending].join('\n')
+    : 'Hi Shane, I need help with my books and I’m unsure where to start. What would you need to know to give me a price?';
+  const subject = custom ? 'Bookkeeping estimate' : unsure ? 'Bookkeeping question' : 'Monthly bookkeeping quote request';
   return {
-    title: custom ? 'Request a custom quote' : unsure ? 'Ask for clarification' : 'Ready for your written quote',
-    text: custom ? 'This work gets a tailored fixed-fee scope and price. Add your last reconciled month in the email draft for a faster written reply. No records or account access needed.' : unsure ? 'Your draft marks the details still to confirm. Review it and send it for written guidance. No documents needed.'
-      : 'Send this draft to receive a clear fixed monthly quote in writing. There’s no commitment.',
-    target:'mailto:hello@booksbyshane.com?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(draft.replaceAll('\n','\r\n')),
-    label:'Open email draft', draft
+    title: 'Review your email',
+    text: 'Edit the draft here. Then open your email app or copy the text and send it when you’re ready.',
+    target: draftLink(subject, draft), subject,
+    label:'Open email app', draft
   };
 }
 
@@ -217,11 +132,11 @@ function example(draw, outstanding = false) {
   const change = 4800 - draw - (outstanding ? 2000 : 0);
   const direction = change === 0 ? 'cash stayed level' : (change > 0 ? 'cash rose by ' : 'cash fell by ') + money(change);
   const note = outstanding
-    ? 'The studio earned $4,800 in profit, but $2,000 is still due from a client. After ' + (draw ? 'a ' + money(draw) + ' draw' : 'expenses and no draw') + ', ' + direction + '.'
-    : draw === 0 ? 'With no draw, the full $4,800 profit stayed in checking.'
+    ? 'The studio earned $4,800 in profit, but $2,000 is still due from a client. After ' + (draw ? 'a ' + money(draw) + ' withdrawal' : 'expenses and no withdrawal') + ', ' + direction + '.'
+    : draw === 0 ? 'With no withdrawal, the full $4,800 profit stayed in checking.'
     : change === 0 ? 'The owner took out all $4,800 of profit. Checking ended exactly where it started.'
-    : change < 0 ? 'The draw exceeded the $4,800 profit by ' + money(change) + '. Checking fell by that amount even though the studio made a profit.'
-    : 'After the ' + money(draw) + ' draw, the business kept ' + money(change) + ' of its $4,800 profit in checking.';
+    : change < 0 ? 'The owner took out more than the $4,800 profit. The difference was ' + money(change) + '. Checking fell by that amount even though the studio made a profit.'
+    : 'After the owner took out ' + money(draw) + ', the business kept ' + money(change) + ' of its $4,800 profit in checking.';
   return {
     draw: (draw ? '−' : '') + money(draw),
     change: (change > 0 ? '+' : change < 0 ? '−' : '') + money(change),
@@ -257,29 +172,22 @@ function settleFirmLink() {
 
 function enablePage() {
   settleFirmLink();
+  // A person following a shared link should land on the actual content.
+  // The native summaries remain available even with scripts disabled.
+  const disclosures = new Map([['#firms','firm-info'],['#example','report']]);
+  function reveal(hash) {
+    const id = disclosures.get(hash);
+    if (id) document.getElementById(id).open = true;
+  }
+  reveal(window.location.hash);
+  window.addEventListener('hashchange', () => reveal(window.location.hash));
+  for (const link of document.querySelectorAll('a[href="#firms"],a[href="#example"]')) {
+    link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(link.hash);
+    });
+  }
+  document.documentElement.classList.add('enhanced');
   const byId = id => document.getElementById(id);
-  const drawer = byId('main-nav');
-  const menu = byId('menu');
-  const small = window.matchMedia('(max-width: 55rem)');
-  const setOpen = open => {
-    drawer.hidden = small.matches && !open;
-    menu.hidden = !small.matches;
-    menu.setAttribute('aria-expanded', String(open));
-  };
-  setOpen(false);
-  menu.addEventListener('click', () => setOpen(drawer.hidden));
-  drawer.addEventListener('click', () => setOpen(false));
-  small.addEventListener('change', () => setOpen(false));
-  document.addEventListener('click', event => {
-    if (!drawer.contains(event.target) && !menu.contains(event.target)) setOpen(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && small.matches && !drawer.hidden) {
-      setOpen(false);
-      menu.focus();
-    }
-  });
-
   const draw = byId('draw');
   const unpaid = byId('unpaid');
   function updateMonth() {
@@ -329,6 +237,7 @@ function enablePage() {
 
   const dialog = byId('fit');
   if (typeof dialog.showModal !== 'function') return;
+  byId('start-quote').hidden = false;
   const title = byId('fit-title');
   const options = byId('answers');
   const next = byId('next-action');
@@ -336,11 +245,32 @@ function enablePage() {
   const restart = byId('clear-fit');
   const progress = dialog.querySelector('progress');
   const answers = [];
+  const previous = [];
+  let draftSubject = '';
+  const edited = new Map();
   const review = byId('review');
   const preview = byId('preview');
   const copyInquiry = byId('copy-inquiry');
   const copyStatus = byId('copied-inquiry');
+  function reflectEdit() {
+    const valid = preview.value.trim().length > 0;
+    if (valid) {
+      next.href = draftLink(draftSubject,preview.value);
+      next.removeAttribute('aria-disabled');
+    } else {
+      next.removeAttribute('href');
+      next.setAttribute('aria-disabled','true');
+    }
+    copyInquiry.disabled = !valid;
+    copyStatus.textContent = valid ? '' : 'Type a message before opening your email app.';
+  }
+  preview.addEventListener('input', () => {
+    edited.set(answers.join('|'),preview.value);
+    reflectEdit();
+  });
   const clearDraft = () => {
+    next.removeAttribute('aria-disabled');
+    copyInquiry.disabled = false;
     preview.value = '';
     next.removeAttribute('href');
     copyStatus.textContent = '';
@@ -357,6 +287,7 @@ function enablePage() {
     }
   });
   function choose(key) {
+    previous[answers.length] = key;
     answers.push(key);
     render();
   }
@@ -364,6 +295,10 @@ function enablePage() {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
+    if (previous[answers.length] === key) {
+      button.classList.add('chosen');
+      button.setAttribute('aria-label',label + ', previous answer');
+    }
     button.addEventListener('click', () => choose(key));
     options.append(button);
   }
@@ -377,9 +312,11 @@ function enablePage() {
     amount.max = '9999';
     amount.step = '1';
     amount.placeholder = 'e.g. 32';
+    const prior = previous[answers.length];
+    if (prior && prior !== 'unsure') amount.value = prior;
     amount.inputMode = 'numeric';
     amount.autocomplete = 'off';
-    amount.setAttribute('aria-label','Highest posted line count');
+    amount.setAttribute('aria-label','Estimated number of payments');
     const confirm = document.createElement('button');
     confirm.type = 'button';
     confirm.textContent = 'Continue';
@@ -410,12 +347,13 @@ function enablePage() {
     clearDraft();
     const result = fitResult(answers);
     const question = questions[answers.length];
+    options.classList.toggle('business-choices',answers.length === 0);
     options.replaceChildren();
     options.hidden = Boolean(result);
     byId('outcome').hidden = !result;
     prev.hidden = restart.hidden = !answers.length;
     progress.hidden = Boolean(result);
-    byId('step-mark').textContent = result ? 'Your fit check' : 'Question ' + (answers.length + 1) + ' of ' + questions.length;
+    byId('step-mark').textContent = result ? 'Quote request' : 'Question ' + (answers.length + 1) + ' of ' + questions.length;
     if (result) {
       title.textContent = result.title;
       byId('fit-info').textContent = result.text;
@@ -424,7 +362,10 @@ function enablePage() {
       if (result.draft) {
         review.hidden = false;
         copyInquiry.hidden = false;
-        preview.value = result.draft;
+        draftSubject = result.subject;
+        preview.value = edited.get(answers.join('|')) ?? result.draft;
+        preview.rows = preview.value.length < 150 ? 5 : 9;
+        reflectEdit();
       }
     } else {
       progress.value = answers.length + 1;
@@ -453,23 +394,32 @@ function enablePage() {
     });
   });
   prev.addEventListener('click', () => { answers.pop(); render(); });
-  restart.addEventListener('click', () => { answers.length = 0; render(); });
+  function clearAnswers() {
+    previous.length = answers.length = 0;
+    edited.clear();
+    draftSubject = '';
+  }
+  restart.addEventListener('click', () => { clearAnswers(); render(); });
   byId('close-fit').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog && review.hidden) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    answers.length = 0;
+    clearAnswers();
     options.replaceChildren();
-    title.textContent = 'Is this the right service for you?';
+    title.textContent = 'Write an email to Shane';
     byId('fit-info').textContent = '';
     clearDraft();
   });
   next.addEventListener('click', () => { if (review.hidden) dialog.close(); });
   // A visitor can opt in from the payout page without carrying any amounts across.
-  if (window.location.search === '?quote') {
+  if (new URLSearchParams(window.location.search).has('quote')) {
     byId('start-quote').focus({preventScroll:true});
     startFit();
+    // Reloading after dismissing a direct quote should show the contact section.
+    const here = new URL(window.location.href);
+    here.searchParams.delete('quote');
+    window.history.replaceState(window.history.state,'',here);
   }
 }
 if (typeof document !== 'undefined') enablePage();
