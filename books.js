@@ -13,23 +13,25 @@ const questions = [
       ["restaurant", "Restaurant or hospitality", "U.S. restaurant or hospitality business", "custom"],
       ["contractor", "Contracting or construction", "U.S. contractor or construction business", "custom"],
       ["retail", "Retail or e-commerce", "U.S. retail or e-commerce business", "custom"],
-      ["team", "Something else in the U.S.", "Other U.S. business or nonprofit", "custom"]
+      ["health", "Medical or dental practice", "U.S. medical or dental practice", "custom"],
+      ["nonprofit", "Nonprofit", "U.S. nonprofit", "custom"],
+      ["team", "Another U.S. business", "Other U.S. business", "custom"]
     ],
     negative: "Outside the U.S.",
     reason: "Books by Shane serves U.S. businesses. Please keep records and account details private."
   },
   {
     title: "Do you use QuickBooks Online?",
-    help: "Choose the closest match.",
+    help: "If a few answers fit, choose the one you want to ask about.",
     label: "My books",
     choices: [
       ["qbo", "Yes, my books are up to date", "I use QuickBooks Online and my books are up to date"],
       ["current", "Yes, I’d like someone to check my work", "I use QuickBooks Online and would like my work checked", "custom"],
       ["behind", "Yes, but I’m behind", "I use QuickBooks Online and need to catch up", "custom"],
-      ["new", "No, I use something else or haven’t started", "I don’t use QuickBooks Online yet. Would your service fit?", "custom"]
-    ],
-    negative: "I have multiple files or use another currency",
-    reason: "This service covers one set of books in U.S. dollars. If you need help deciding what fits, email hello@booksbyshane.com with a short description."
+      ["new", "No, I use something else or haven’t started", "I don’t use QuickBooks Online yet", "custom"],
+      ["files", "I have multiple companies or files", "I have several companies or sets of books", "custom"],
+      ["currency", "I use a currency other than U.S. dollars", "I use a currency other than U.S. dollars", "custom"]
+    ]
   },
   {
     title: "How many bank accounts and credit cards do you use?",
@@ -39,10 +41,9 @@ const questions = [
       ["checking", "One bank account, no credit cards", "One bank account, no credit cards"],
       ["card", "One bank account and one credit card", "One bank account and one credit card"],
       ["multiple", "Two or more bank accounts or cards", "Several bank accounts or cards", "custom"],
+      ["mixed", "I mix business and personal spending", "Some business and personal spending is mixed", "custom"],
       ["other", "Another combination", "Another combination of accounts or cards", "custom"]
-    ],
-    negative: "I mix business and personal spending",
-    reason: "I work with separate business accounts. If you’re unsure how to get started, email hello@booksbyshane.com. Please leave out account numbers and records."
+    ]
   },
   {
     title: "About how many payments come in and go out in a busy month?",
@@ -66,15 +67,20 @@ const questions = [
   },
   {
     title: "What would you like help with?",
-    help: "Pick the main thing. You can add anything else to your email.",
+    help: "Pick one. You can add more in your email.",
     label: "I need help with",
     choices: [
-      ["monthly", "Keeping my books up to date each month", "Monthly bookkeeping and reports"],
-      ["project", "Catching up or fixing past months", "One-time catch-up or corrections", "custom"],
+      ["monthly", "Monthly bookkeeping", "Monthly bookkeeping and reports"],
+      ["project", "Catching up", "Catch-up work on past months or years", "custom"],
+      ["matching", "Matching deposits and accounts", "Matching payments to deposits and checking my accounts", "custom"],
       ["payroll", "Running payroll", "Running payroll remotely", "custom"],
       ["payments", "Paying bills", "Paying bills remotely", "custom"],
-      ["aging", "Tracking unpaid bills or invoices", "Tracking unpaid invoices or bills", "custom"],
-      ["complex", "Checking inventory, job costs or payroll records", "Checking inventory, job costs or payroll records", "custom"]
+      ["aging", "Invoices and unpaid bills", "Invoicing and keeping track of unpaid bills", "custom"],
+      ["contractors", "Filing 1099s", "Tracking contractor payments and filing 1099s", "custom"],
+      ["complex", "Inventory and job costs", "Inventory or job costing", "custom"],
+      ["planning", "Budgets and cash flow forecasts", "Business budgeting and cash flow forecasts", "custom"],
+      ["software", "QuickBooks Online setup or training", "Setting up, moving to or learning QuickBooks Online", "custom"],
+      ["reports", "Reports or CFO help", "Financial reports or CFO advice for my business", "custom"]
     ],
     negative: "Filing income taxes or getting an audit",
     reason: "I can get your books ready for your tax preparer. I don’t file income tax returns or perform audits."
@@ -91,10 +97,11 @@ function draftLink(subject, body) {
 }
 function fitResult(answers) {
   const decline = answers.indexOf('no');
+  if (decline !== -1 && !questions[decline]?.negative) throw new Error('Invalid selection');
   if (decline !== -1) return {
     title:'What I can help with',
     text:questions[decline].reason,
-    target:'#tasks', label:'See what I do each month', draft:''
+    target:'#tasks', label:'See what I handle', draft:''
   };
   if (answers.length < questions.length) return null;
   if (answers.length !== questions.length) throw new Error('Incorrect number of answers');
@@ -105,7 +112,7 @@ function fitResult(answers) {
     if (a === 'unsure') return '';
     let line;
     if (q.choices.length === 0) {
-      if (!/^(?:0|[1-9][0-9]{0,3})$/.test(a)) throw new Error('Invalid count');
+      if (!/^(?:0|[1-9][0-9]{0,7})$/.test(a)) throw new Error('Invalid count');
       if (Number(a) > 75) custom = true;
       line = 'About ' + a + (a === '1' ? ' payment' : ' payments') + ' in and out';
     } else {
@@ -118,7 +125,12 @@ function fitResult(answers) {
   });
   const service = answers[questions.length - 1];
   let draft, subject;
-  if (service === 'payroll' || service === 'payments') {
+  if (answers[1] === 'currency') {
+    subject = 'Question about currencies';
+    draft = 'Hi Shane, I use a currency other than U.S. dollars. What would you need to know to see if you can help?';
+    const details = lines.filter((line, i) => i !== 1 && line);
+    if (details.length) draft += '\n\n' + details.join('\n');
+  } else if (service === 'payroll' || service === 'payments') {
     const payroll = service === 'payroll';
     const details = lines.slice(0, -1).filter(Boolean);
     subject = payroll ? 'Payroll quote' : 'Bill payment quote';
@@ -128,8 +140,9 @@ function fitResult(answers) {
   } else {
     const details = lines.filter(Boolean);
     subject = custom ? 'Bookkeeping estimate' : unsure ? 'Bookkeeping question' : 'Monthly bookkeeping quote request';
+    const askMonth = ['monthly', 'project', 'matching'].includes(service);
     draft = details.length
-      ? [custom || unsure ? customHeading : beginning, '', ...details, ending].join('\n')
+      ? [custom || unsure ? customHeading : beginning, '', ...details, ...(askMonth ? [ending] : [])].join('\n')
       : 'Hi Shane, I need help with my books and I’m unsure where to start. What would you need to know to give me a price?';
   }
   return {
@@ -322,7 +335,7 @@ function enablePage() {
     amount.id = 'line-count';
     amount.type = 'number';
     amount.min = '0';
-    amount.max = '9999';
+    amount.max = '99999999';
     amount.step = '1';
     amount.placeholder = 'e.g. 32';
     const prior = previous[answers.length];
@@ -340,8 +353,8 @@ function enablePage() {
     error.setAttribute('role','alert');
     amount.setAttribute('aria-describedby',error.id);
     function submitCount() {
-      if (!/^\d{1,4}$/.test(amount.value) || !amount.validity.valid) {
-        error.textContent = 'Enter a whole number from 0 to 9,999 or choose “I’m not sure.”';
+      if (!/^\d{1,8}$/.test(amount.value) || !amount.validity.valid) {
+        error.textContent = 'Enter up to eight digits without commas, or choose “I’m not sure.”';
         amount.setAttribute('aria-invalid','true');
         amount.focus();
         return;
@@ -360,7 +373,7 @@ function enablePage() {
     clearDraft();
     const result = fitResult(answers);
     const question = questions[answers.length];
-    options.classList.toggle('business-choices',answers.length === 0);
+    options.classList.toggle('business-choices',answers.length === 0 || answers.length === questions.length - 1);
     options.replaceChildren();
     options.hidden = Boolean(result);
     byId('outcome').hidden = !result;

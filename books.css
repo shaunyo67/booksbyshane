@@ -185,7 +185,7 @@ progress::-webkit-progress-value{background:var(--forest)}
 @media(max-width:37rem){
  body{font-size:1.04rem;line-height:1.48}
  .mast{gap:.25rem;justify-content:flex-start;padding-bottom:.25rem}
- .mast nav{width:100%;justify-content:space-between;gap:.23rem .47rem}
+ .mast nav{width:100%;justify-content:space-between;gap:.23rem .4rem}
  .brand{font-size:1.48rem}
  .mast nav a{font-size:1rem}
  .mast nav a,.foot-links a{min-height:2.7rem}
@@ -201,10 +201,16 @@ progress::-webkit-progress-value{background:var(--forest)}
 }
 @media(max-width:23rem){
  .mast nav a,.foot-links a{font-size:.93rem}
+ .mast nav{column-gap:.25rem;letter-spacing:-.015em}
+ #service .lead{font-size:1.075rem;line-height:1.43}
  .email-line a{font-size:1rem}
  .home #contact{padding:1rem .85rem}
  .count-entry{flex-wrap:wrap}
  .count-entry input{flex:1 1 6rem}
+}
+@media(min-width:23rem) and (max-width:37rem){
+ #answers.business-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #answers.business-choices button:not(.action){padding:.5rem .58rem;font-size:.96rem}
 }
 @media print{
  body{background:white;color:#111;font:11pt/1.37 Arial,sans-serif}
