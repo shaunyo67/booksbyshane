@@ -66,16 +66,18 @@ const questions = [
   },
   {
     title: "What would you like help with?",
-    help: "Pick the main thing you need.",
+    help: "Pick the main thing. You can add anything else to your email.",
     label: "I need help with",
     choices: [
       ["monthly", "Keeping my books up to date each month", "Monthly bookkeeping and reports"],
-      ["aging", "Keeping track of unpaid bills or invoices", "Tracking unpaid invoices or bills", "custom"],
       ["project", "Catching up or fixing past months", "One-time catch-up or corrections", "custom"],
+      ["payroll", "Running payroll", "Running payroll remotely", "custom"],
+      ["payments", "Paying bills", "Paying bills remotely", "custom"],
+      ["aging", "Tracking unpaid bills or invoices", "Tracking unpaid invoices or bills", "custom"],
       ["complex", "Checking inventory, job costs or payroll records", "Checking inventory, job costs or payroll records", "custom"]
     ],
-    negative: "Filing taxes, running payroll, an audit or moving money",
-    reason: "I can organize records and prepare reports. A separate provider handles tax filing, audits, payroll processing and payments."
+    negative: "Filing income taxes or getting an audit",
+    reason: "I can get your books ready for your tax preparer. I don’t file income tax returns or perform audits."
   }
 ];
 const beginning = 'Hi Shane, could you quote me for monthly bookkeeping?';
@@ -114,11 +116,22 @@ function fitResult(answers) {
     }
     return q.label + ': ' + line;
   });
-  const details = lines.filter(Boolean);
-  const draft = details.length
-    ? [custom || unsure ? customHeading : beginning, '', ...details, ending].join('\n')
-    : 'Hi Shane, I need help with my books and I’m unsure where to start. What would you need to know to give me a price?';
-  const subject = custom ? 'Bookkeeping estimate' : unsure ? 'Bookkeeping question' : 'Monthly bookkeeping quote request';
+  const service = answers[questions.length - 1];
+  let draft, subject;
+  if (service === 'payroll' || service === 'payments') {
+    const payroll = service === 'payroll';
+    const details = lines.slice(0, -1).filter(Boolean);
+    subject = payroll ? 'Payroll quote' : 'Bill payment quote';
+    const work = payroll ? 'running payroll' : 'paying bills';
+    draft = 'Hi Shane, could you give me a quote for ' + work + ' remotely?';
+    if (details.length) draft += '\n\n' + details.join('\n');
+  } else {
+    const details = lines.filter(Boolean);
+    subject = custom ? 'Bookkeeping estimate' : unsure ? 'Bookkeeping question' : 'Monthly bookkeeping quote request';
+    draft = details.length
+      ? [custom || unsure ? customHeading : beginning, '', ...details, ending].join('\n')
+      : 'Hi Shane, I need help with my books and I’m unsure where to start. What would you need to know to give me a price?';
+  }
   return {
     title: 'Review your email',
     text: 'Edit the draft here. Then open your email app or copy the text and send it when you’re ready.',
