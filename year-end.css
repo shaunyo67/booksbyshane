@@ -16,8 +16,7 @@
 .batch{font-size:1rem}
 .batch figcaption span{font-weight:400}
 .batch dl{padding:.9rem 1rem .6rem}
-.batch p{margin:.58rem 1rem}
-.batch .plain-link{margin:.12rem 1rem .8rem}
+.batch p{margin:.58rem 1rem 1rem}
 .print-notes{display:none}
 @media(max-width:55rem){
  .sheet{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:1.6rem}

@@ -59,7 +59,7 @@ const questions = [
     label: "Deposits",
     choices: [
       ["direct", "Customers pay me directly", "Customers pay me directly"],
-      ["payouts", "The card company takes out fees first", "Card deposits arrive with fees taken out", "custom"],
+      ["card-fees", "The card company takes out fees first", "Card deposits arrive with fees taken out", "custom"],
       ["cash", "Cash or a mix of payment methods", "Cash or a mix of payment methods", "custom"]
     ],
     negative: "",
@@ -444,7 +444,7 @@ function enablePage() {
     guide.hidden = true;
   }
   byId('start-quote').hidden = false;
-  // A visitor can opt in from the payout page without carrying any amounts across.
+  // Open the email guide only when the visitor follows a quote link.
   if (new URLSearchParams(window.location.search).has('quote')) {
     byId('start-quote').focus({preventScroll:true});
     startFit();
