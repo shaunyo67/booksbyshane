@@ -230,7 +230,33 @@ function example(draw, outstanding = false) {
   };
 }
 
+// Swapping in the site fonts can move this section after a direct link lands.
+// Adjust once, and only if the visitor hasn't started navigating.
+function settleFirmLink() {
+  if (window.location.hash !== '#firms' || window.location.search === '?quote' ||
+      !document.fonts || typeof AbortController === 'undefined') return;
+  const target = document.getElementById('firms');
+  if (!target || window.performance?.getEntriesByType?.('navigation')[0]?.type === 'back_forward') return;
+  const pending = new AbortController();
+  const options = {once:true, passive:true, signal:pending.signal};
+  const cancel = () => pending.abort();
+  for (const event of ['pointerdown','touchstart','wheel','keydown','hashchange','pagehide']) {
+    window.addEventListener(event, cancel, options);
+  }
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    window.requestAnimationFrame(() => {
+      if (pending.signal.aborted) return;
+      cancel();
+      if (window.location.hash === '#firms' && !document.querySelector('dialog[open]')) {
+        target.scrollIntoView({block:'start', behavior:'instant'});
+      }
+    });
+  }, options);
+}
+
 function enablePage() {
+  settleFirmLink();
   const byId = id => document.getElementById(id);
   const drawer = byId('main-nav');
   const menu = byId('menu');
