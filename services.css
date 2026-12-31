@@ -12,6 +12,8 @@
 .service-details details{margin-top:1rem}
 .service-details li+li{margin-top:.35rem}
 .service-details #contact{border-top:2px solid var(--forest)}
+.service-details a{display:inline-block;max-width:100%}
+.service-details .draft-link{display:inline-flex;align-items:center;min-height:2.75rem;font-size:1rem}
 @media(max-width:52rem){
  .service-start{grid-template-columns:minmax(0,1fr);gap:.85rem}
  .service-start h1{max-width:none}
