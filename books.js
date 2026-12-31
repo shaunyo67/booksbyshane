@@ -263,7 +263,6 @@ function enablePage() {
 
   const dialog = byId('fit');
   if (typeof dialog.showModal !== 'function') return;
-  byId('start-quote').hidden = false;
   const title = byId('fit-title');
   const options = byId('answers');
   const next = byId('next-action');
@@ -438,6 +437,13 @@ function enablePage() {
     clearDraft();
   });
   next.addEventListener('click', () => { if (review.hidden) dialog.close(); });
+  // A visitor may already be reading the questions on a slow connection.
+  const guide = byId('quote-guide');
+  if (guide) {
+    if (guide.open) return;
+    guide.hidden = true;
+  }
+  byId('start-quote').hidden = false;
   // A visitor can opt in from the payout page without carrying any amounts across.
   if (new URLSearchParams(window.location.search).has('quote')) {
     byId('start-quote').focus({preventScroll:true});
